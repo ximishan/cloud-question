@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>岗前通关考试（试卷3）· 刷题练习</title>
+<style>
+:root{
+  --bg:#f3f6fa; --card:#ffffff; --ink:#1f2937; --muted:#6b7280;
+  --line:#dbe3ec; --brand:#1565c0; --brand-soft:#e8f1fc;
+  --ok:#1b8a4b; --ok-soft:#e8f7ee; --err:#c62828; --err-soft:#fdecec;
+  --warn:#b45309; --warn-soft:#fff5e5; --radius:12px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",sans-serif;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding:22px 18px 60px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+h1{font-size:21px;margin:0;color:var(--brand)}
+.sub{font-size:12px;color:var(--muted);margin-top:2px}
+.modes{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 14px;border-radius:8px;font-size:13px;cursor:pointer;transition:.15s;font-family:inherit}
+.btn:hover{border-color:var(--brand);color:var(--brand)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary:hover{background:#0d52a0;color:#fff}
+.btn.active{background:var(--brand-soft);border-color:var(--brand);color:var(--brand);font-weight:700}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 15px;min-width:104px}
+.stat .k{font-size:11px;color:var(--muted)}
+.stat .v{font-size:19px;font-weight:700;line-height:1.3}
+.stat .v.ok{color:var(--ok)} .stat .v.err{color:var(--err)} .stat .v.brand{color:var(--brand)}
+.bar{height:6px;background:#e3eaf2;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.bar>i{display:block;height:100%;background:var(--brand);width:0;transition:width .25s}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-bottom:14px}
+.panel-hd{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.nav{display:grid;grid-template-columns:repeat(20,1fr);gap:6px}
+.nav button{aspect-ratio:1;border:1px solid var(--line);background:#fff;border-radius:6px;font-size:12px;cursor:pointer;color:var(--muted);padding:0;font-family:inherit}
+.nav button:hover{border-color:var(--brand)}
+.nav button.done{background:var(--brand-soft);border-color:#b8d4f5;color:var(--brand);font-weight:700}
+.nav button.ok{background:var(--ok-soft);border-color:#b5e2c8;color:var(--ok);font-weight:700}
+.nav button.err{background:var(--err-soft);border-color:#f3c0c0;color:var(--err);font-weight:700}
+.nav button.cur{outline:2px solid var(--brand);outline-offset:1px;color:var(--brand)}
+.qhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.qno{font-size:17px;font-weight:800;color:var(--brand)}
+.tag{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--brand-soft);color:var(--brand);font-weight:600}
+.tag.score{background:#eef2f7;color:#475569}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.stem{font-size:16px;font-weight:600;margin:0 0 14px;line-height:1.7}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;align-items:flex-start;gap:11px;border:1px solid var(--line);border-radius:9px;padding:10px 13px;cursor:pointer;transition:.12s;background:#fff}
+.opt:hover{border-color:var(--brand);background:#fafcff}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--err);background:var(--err-soft)}
+.opt .letter{flex:0 0 22px;height:22px;border-radius:50%;border:1.5px solid #b9c6d6;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--muted);margin-top:1px}
+.opt.sel .letter{border-color:var(--brand);background:var(--brand);color:#fff}
+.opt.right .letter{border-color:var(--ok);background:var(--ok);color:#fff}
+.opt.wrong .letter{border-color:var(--err);background:var(--err);color:#fff}
+.opt .txt{font-size:14px;flex:1}
+.actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.spacer{flex:1}
+.fb{margin-top:14px;border-radius:9px;padding:12px 14px;font-size:13px;line-height:1.7}
+.fb.ok{background:var(--ok-soft);border-left:3px solid var(--ok)}
+.fb.err{background:var(--err-soft);border-left:3px solid var(--err)}
+.fb b{font-weight:800}
+.fb .note{margin-top:6px;color:#374151}
+.fb .hint{margin-top:6px;font-size:12px;color:var(--warn)}
+.result{text-align:center;padding:10px 0 4px}
+.result .big{font-size:44px;font-weight:800;color:var(--brand);line-height:1.1}
+.result p{color:var(--muted);font-size:14px;margin:6px 0}
+.wrong-list{text-align:left;margin-top:14px}
+.wrong-list h3{font-size:14px;margin:0 0 8px;color:var(--err)}
+.wrong-list table{width:100%;border-collapse:collapse;font-size:13px}
+.wrong-list th,.wrong-list td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+.wrong-list th{background:#f8fafc;color:var(--muted)}
+footer{font-size:12px;color:var(--muted);text-align:center;margin-top:20px;line-height:1.8}
+.kbd{font-size:11px;color:var(--muted);margin-top:8px}
+@media(max-width:760px){.nav{grid-template-columns:repeat(10,1fr)}h1{font-size:18px}.stem{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>《岗前通关考试》试卷3 · 刷题练习</h1>
+    <div class="sub">40 题 / 100 分 · 支持练习、模拟考试、错题重做 · 进度自动保存</div>
+  </div>
+  <div class="modes">
+    <button class="btn active" id="m-practice" onclick="setMode('practice')">练习模式</button>
+    <button class="btn" id="m-exam" onclick="setMode('exam')">模拟考试</button>
+    <button class="btn" id="m-wrong" onclick="setMode('wrong')">错题重做</button>
+    <button class="btn" onclick="resetAll()">重新刷一遍</button>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat"><div class="k">当前进度</div><div class="v brand" id="s-progress">1 / 40</div></div>
+  <div class="stat"><div class="k">已作答</div><div class="v" id="s-answered">0</div></div>
+  <div class="stat"><div class="k">答对</div><div class="v ok" id="s-ok">0</div></div>
+  <div class="stat"><div class="k">答错</div><div class="v err" id="s-err">0</div></div>
+  <div class="stat"><div class="k">得分</div><div class="v" id="s-score">0</div></div>
+</div>
+<div class="bar"><i id="bar"></i></div>
+
+<div class="panel" id="nav-panel">
+  <div class="panel-hd"><span>题号导航（绿=答对，红=答错，蓝=未判分已选）</span><span id="nav-mode-tip"></span></div>
+  <div class="nav" id="nav"></div>
+</div>
+
+<div class="panel" id="q-panel"></div>
+
+<footer>
+  标准答案来源：本卷为提前交卷——30 道得分题所选即标准答案；2 道答错（第 10、31 题）与 8 道未作答（第 33–40 题）按知识库课件补答案。<b>第 33 题已订正为 A（正确）</b>（后续同题作答B判0分）；第 31 题 B 项由试卷4第22题同题得分互证；第 39 题 C 项为规则推导待核。<br>
+  快捷键：<span class="kbd">1–5 选选项 · ← / → 切题 · Enter 确认本题 / 下一题</span>
+</footer>
+</div>
+
+<script>
+const QUIZ = [{"no": 1, "type": "单选题", "score": 3, "stem": "会员进线咨询问题该云朵对其业务场景掌握不熟，做法正确的是：", "opts": ["给会员发送等待话术然后关闭会话", "安抚会员耐心等待通过工作台sop、答疑及日常答疑表常见问题表查找相关解答", "引导会员拨打热线电话咨询，自己对这个问题不太了解", "可以先关闭会话，发送异常离线短信让会员重新进入人工"], "std": "B", "bad": false, "note": "业务不熟应安抚等待并查工作台SOP/答疑/常见问题表后解答；直接关会话、推给热线、发异常离线短信让会员重进人工均属服务推责。"}, {"no": 2, "type": "单选题", "score": 3, "stem": "同一年度内累计出现2次辱骂类“违规未遂”，处理结果是？", "opts": ["按红线处理，予以清退", "再冻结10天即可返岗", "扣除15分并降级", "组长约谈后不作记录"], "std": "A", "bad": false, "note": "与试卷2第31题同题（试卷2选A得3分）；P08：违规未遂按舆情风险一次冻结10天处理，同一年度内累计2次未遂按红线清退。"}, {"no": 3, "type": "多选题", "score": 4, "stem": "以下哪些场景在订单申请退款后，符合提前介入", "opts": ["买家收到的宠物猫奄奄一息", "购买的手机出现质量问题", "商家诱导我第三方转账再给我退款", "商家点击发货五天了，物流信息一直显示在揽收中"], "std": "AC", "bad": false, "note": "A属P14“活物死亡（含奄奄一息）”；C属P12“欺诈-诱导线下转账、第三方欺诈”；B手机质量问题属正常退货退款（P07/P09）；D发货五天物流揽收中不在P12/P13/P14提前介入清单（属未收到货/超时未发货处理类）。"}, {"no": 4, "type": "判断题", "score": 1, "stem": "会员表示买家要求扫码联系“闲鱼客服”付保证金才能交易，咨询什么情况？云朵告知：这是遇到骗子了，不要扫码，同时可以前往对方个人主页，点击右上角【…】-【举报】-【欺诈骗钱】，在具体违规类型中点选【假冒客服/公检法】根据实际情况举报", "opts": ["正确", "错误"], "std": "A", "bad": false, "note": "扫码付保证金属典型假冒客服诈骗；正确做法=提醒不要扫码+引导举报（欺诈骗钱-假冒客服/公检法）。"}, {"no": 5, "type": "多选题", "score": 4, "stem": "云朵每天上班前需要做什么准备？", "opts": ["查看闲鱼工作台公告", "查看钉钉公告群新业务消息", "查看钉钉班组群公告和通知", "查看上班时间及时上班"], "std": "ABCD", "bad": false, "note": "上班流程：登录工作台/钉钉，关注工作台公告与钉钉公告群、班组群通知，按时上班。"}, {"no": 6, "type": "单选题", "score": 3, "stem": "使用禁用语（如“我说了很多遍了”“规则就是这样的”“呵呵”“我只是一个客服”）的扣分是？", "opts": ["5分", "8分", "10分", "15分"], "std": "D", "bad": false, "note": "四选项只有15分对应“使用禁用语：严重（15分）”。"}, {"no": 7, "type": "多选题", "score": 4, "stem": "关于验货宝问题以下说法正确的是？", "opts": ["闲鱼实物鉴别模式通过实物鉴别，保障闲鱼买卖双方利益的交易模式", "除了潮鞋外，其他商品暂不支持检验", "目前平台未有这项服务", "支持验货宝的品类有潮品（潮鞋）、手机、数码（平板，笔记本等）、奢侈品（箱包，腕表等）、邮币等类目"], "std": "AD", "bad": false, "note": "P15：验货宝是闲鱼与有声誉的验货中心合作提供的实物鉴别服务（保障买卖双方）；P16/P17：支持品类有手机、数码（平板、笔记本、耳机等）、奢侈品（箱包、腕表）、潮品、钱币、美妆、珠宝玉石等。B、C明显错误；D为同义概括（课件写“钱币”而非“邮币”，另列美妆、珠宝玉石等）。"}, {"no": 8, "type": "单选题", "score": 3, "stem": "客服小明接到会员刚进线就特别激动，发送一些带有辱骂平台的信息。小明要怎么操作", "opts": ["因会员发布辱骂信息可以直接关闭服务", "尝试安抚会员，会员不认可就可以把会员放在一边，随便会员怎么样，等待会员不说了再继续解答", "告知会员自己也是这么觉得的，然后再解答", "安抚会员情绪，之后再耐心解答，若还是辱骂没有业务问题。按照挂机标准，执行礼貌挂机"], "std": "D", "bad": false, "note": "A直接关服务、B放任会员属不响应不作为、C附和会员违反服务底线；D先安抚再耐心解答，仍辱骂无业务问题时按挂机标准执行礼貌挂机。"}, {"no": 9, "type": "多选题", "score": 4, "stem": "客服小明在给会员解答问题，会员对小明的服务特别认可，索要联系方式后续有问题直接找小明，客服做法正确的是？", "opts": ["给会员联系方式", "委婉拒绝会员", "告知会员如果有问题可以进线反馈", "记录下会员的信息下班后添加"], "std": "BC", "bad": false, "note": "P06：不得索要任何用户私人信息，禁止与用户产生任何线下联系；禁止主动或被动将自己私人联系方式提供用户；P15：不得索要任何用户私人账号信息。故应委婉拒绝+引导进线反馈（BC）。"}, {"no": 10, "type": "判断题", "score": 1, "stem": "在商品拍下后的24小时如果交易未付款订单会自动关闭", "opts": ["正确", "错误"], "std": "A", "bad": true, "note": "正向交易P05第2条原文：买家下单未付款，24小时系统会自动关闭。你选了B（错误）判0分；正确为A（正确）。易混：48小时是错的（试卷1第17题/试卷2第4题同考点）。补充：未付款时买卖双方也可自行关闭交易；拍下未付款30分钟内别人不能拍，30分钟后可拍下付款（P11）。"}, {"no": 11, "type": "判断题", "score": 1, "stem": "在服务接线时刚刚购买的外卖到了，想到朋友做过客服让朋友帮助接线，自己出去拿了外卖，请问是否正确？", "opts": ["正确", "错误"], "std": "B", "bad": false, "note": "账号限本人使用，让朋友代接线属账号共用/代上班，违规。"}, {"no": 12, "type": "单选题", "score": 3, "stem": "闲鱼热线是", "opts": ["9510222", "9510211", "9510312", "95188"], "std": "A", "bad": false, "note": "9510211 为淘宝消费者热线（《闲鱼质检标准》P19 出现）；95188 为支付宝客服热线；课件未收录“闲鱼热线9510222”原句，答案由同题试卷2第15题得分印证。"}, {"no": 13, "type": "多选题", "score": 4, "stem": "闲鱼商品是否支持花呗支付说法正确的是", "opts": ["若卖家支付宝支持花呗，一般买家支付方式可以看到并使用花呗支付", "支持花呗付款的订单，支付宝后续按期归还清花呗一般不产生费用", "支付选择花呗分期一般会产生费用，若遇到花呗分期免息则不产生费用", "能否支持花呗分期，是支付宝的支付逻辑，具体以支付页面显示为准"], "std": "ABCD", "bad": false, "note": "A：P10“花呗支付：支付宝平台系统综合评估…闲鱼平台协助自动开启”；D：P06“具体以实际付款页面显示的支付方式为准”；B/C：课件无逐字费率条文，按花呗按期还款免息、分期计费/免息不计费的常规规则+“花呗分期免息”功能项推断。"}, {"no": 14, "type": "多选题", "score": 4, "stem": "关于公域言论，下列哪些情形属于“豁免/受保护”范围？", "opts": ["附工单号或截图的事实反馈", "不涉辱骂的情绪倾诉", "通过一线观察员、私信组长、官方问卷提出的建议", "鼓动集体投诉、统一抵制接单", "散布“别再相信官方”、把个别说成所有人都在受害"], "std": "ABC", "bad": false, "note": "与试卷1第13题同题（试卷1选ABC得4分，本次再得4分）。D鼓动对立（认定违规）、E散布恐慌/反复带节奏属违规（清退）。"}, {"no": 15, "type": "判断题", "score": 1, "stem": "今日服务人数较多，云朵服务时承诺帮助升级处理，但当时未能帮助及时反馈，事后忘记哪个会员就直接点击下班关闭电脑，想着如果没有结果会员也会再进线，其他人也会解决。", "opts": ["正确", "错误"], "std": "B", "bad": false, "note": "承诺帮升级却没有动作/未留痕就下班，属承诺未履行；应做好备注并闭环或交接。"}, {"no": 16, "type": "多选题", "score": 4, "stem": "作为卖家售卖商品时，必须完成哪些认证", "opts": ["绑定的支付宝实名认证", "用户身份信息", "实人认证", "绑定淘宝"], "std": "ABC", "bad": false, "note": "A：P29“闲鱼交易需要使用支付宝，闲鱼账户需要先绑定支付宝账户，支付宝需实名认证”；B/C：P24/P37 认证项含“用户身份信息”“实人认证”，P36 发布商品/买卖与安全认证挂钩（课件无逐字“卖家三项认证”清单）；D：P15 可用手机号验证码或淘宝/支付宝授权登录，绑定淘宝非必须。"}, {"no": 17, "type": "多选题", "score": 4, "stem": "会员表示自己商品曝光度比较低，如何提升曝光度，正确的方法是？", "opts": ["每日擦亮宝贝", "对宝贝进行详细的描述，完善宝贝信息", "分享到微博、朋友圈", "提升您账户的信用、维护好的交易行为"], "std": "ABCD", "bad": false, "note": "四项均为提升曝光的常规做法：擦亮/超级擦亮、完善信息、站外分享、提升信用与交易行为。"}, {"no": 18, "type": "单选题", "score": 3, "stem": "在数据使用过程当中，我们需要对收集到的数据做脱敏，以防信息泄露，请问下列哪些数据是做了脱敏", "opts": ["明光路香格里拉B座八单元404", "小敏的工资是1500", "小王的电话是：135****5489", "小丽的账户余额还有368"], "std": "C", "bad": false, "note": "“135****5489”中间四位用*隐藏，属脱敏；A为完整地址、B为工资、D为余额均未脱敏。"}, {"no": 19, "type": "单选题", "score": 3, "stem": "轻微舆情-业务类在近3个月内第1次发生，处置是？", "opts": ["冻结3天", "冻结5天", "冻结10天", "冻结15天"], "std": "B", "bad": false, "note": "P16：轻微-业务类近3个月第1次冻结5天，第2次升级为清退；轻微-态度类第1次冻结10天、第2次清退；严重清退。"}, {"no": 20, "type": "判断题", "score": 1, "stem": "奇异果女士在闲鱼买了一件毛衣，商品在运输中，订单马上就要确认收货了，小闲鱼告知无法延长收货时间", "opts": ["正确", "错误"], "std": "B", "bad": false, "note": "P08：买家离确认收货超时结束还剩3天时，可以延长1次，天数为3天；P21：剩不足3天时买家可延长1次。小闲鱼称“无法延长”错误，选B。"}, {"no": 21, "type": "单选题", "score": 3, "stem": "订单卖家未发货情况下，买家申请仅退款，等待卖家处理时间为", "opts": ["5天", "48小时", "72小时", "24小时"], "std": "D", "bad": false, "note": "与试卷2第7题同题（试卷2选D得3分）。"}, {"no": 22, "type": "判断题", "score": 1, "stem": "会员小红表示卖家联系自己要求线下交易，小二建议线上下单并提醒线下交易面临的可能风险，小二做法是否正确", "opts": ["正确", "错误"], "std": "A", "bad": false, "note": "应引导线上下单+提示线下交易风险（如遇欺诈可举报），做法正确。"}, {"no": 23, "type": "判断题", "score": 1, "stem": "会员进线对上一个客服服务不满，多次言语攻击上一个客服，云朵安抚会员情绪咨询“需要帮助您投诉吗”？", "opts": ["正确", "错误"], "std": "B", "bad": false, "note": "直接问“需要帮助您投诉吗”属“引导投诉”违规；应先安抚，会员有投诉诉求按标准流程（“接下来由我为您处理，您看可以吗？”）提交并告知时效、查询路径，不主动引导投诉。"}, {"no": 24, "type": "判断题", "score": 1, "stem": "会员表示自己收到商品发现有问题联系不上卖家，已经申请退款了，不知道如何申请介入处理，小二告知百度查询路径", "opts": ["正确", "错误"], "std": "B", "bad": false, "note": "应告知官方路径（App内退款详情页申请客服介入等）并定位诉求，而不是让会员去百度查。"}, {"no": 25, "type": "判断题", "score": 1, "stem": "客户认可当前的问题解答后（给予了“谢谢”、“好的”、“明白了”、“知道了”、“嗯”等表示认可的回复），小二需主动发送结束承接语，需要询问会员是否还有其他问题，“亲亲，请问还有其他问题可以为您服务吗？”，得到客户没有问题的确认后可发送结束语主动关闭对话；", "opts": ["正确", "错误"], "std": "A", "bad": false, "note": "与试卷2第32题同题（试卷2选A得1分，本次再得1分）。"}, {"no": 26, "type": "判断题", "score": 1, "stem": "会员在服务中提及投诉客服小A，客服B直接帮助提交未安抚，客服B操作是否正确呢？", "opts": ["正确", "错误"], "std": "B", "bad": false, "note": "与试卷1第19题同题（试卷1选B得1分，本次再得1分）。提及投诉须先安抚，不能直接提交未安抚；投诉指定人员→按SOP升级投诉工单。"}, {"no": 27, "type": "判断题", "score": 1, "stem": "风控不以“是否被发现”为标准，只以“是否触碰红线”为界限。", "opts": ["正确", "错误"], "std": "A", "bad": false, "note": "原文原句，正确。"}, {"no": 28, "type": "单选题", "score": 3, "stem": "验货宝订单买家支付后，卖家（ ）天未操作发货给验货中心，订单会自动关闭", "opts": ["3天", "7天", "30天", "90天"], "std": "D", "bad": false, "note": "易混：10天=确认发货后服务商未收到快递；24小时=发货前买家申请退款卖家处理；48小时=买家收到验货报告决定是否购买；90天=买家付款后卖家未发货→违约关闭。"}, {"no": 29, "type": "单选题", "score": 3, "stem": "订单在退款中，以下哪些商品不符合提前介入？", "opts": ["明天到期的演唱会门票", "芒果", "脚踏车", "小龙虾"], "std": "C", "bad": false, "note": "符合项：B芒果（生鲜）、D小龙虾（生鲜活体）、A门票（“明天到期”属时效性强需加快处理，课件未逐字列出，属推断项）；不符合项=C脚踏车（普通耐用品，无生鲜活体/无法退货等特殊情形）。本次系统判分：选C得3分，确认C正确。"}, {"no": 30, "type": "单选题", "score": 3, "stem": "会员提供截图要求指导操作，小二标记后再将截图发回给会员行为属于？", "opts": ["任何截图，不能发给会员", "会员原图上标注指引是可以发回给会员的", "属于信息泄露，是禁止的行为"], "std": "B", "bad": false, "note": "禁止的是工作台/内部信息截图外泄；会员自己的截图由小二标注指引后发回不属内部信息泄露，故B正确（系统判分得3分）。"}, {"no": 31, "type": "多选题", "score": 4, "stem": "小凤在服务过程中会员多次使用不文明用语“处理不了是吗？那问候你们全家吧。***”，小凤一气之下回复会员“同样的祝福送给您”。质检后对小二的处罚正确的为", "opts": ["新人阶段保护期内，可以不考核质检标准", "严重辱骂/威胁骚扰他人（含用户和同事）属于客服底线问题单条扣20分", "严重的服务红线问题，执行永久退出阿里巴巴云客服组织的处罚"], "std": "BC", "bad": true, "note": "A错：课件无新人保护期免考核条款；P02“只以是否触碰红线为界限”；P07案例二（新人要点）撤回/未发送/被拦截≠没发生；P08 任何时间任何地点禁止辱骂。C对：P08“小二与客户：一旦出现将执行永久退出阿里巴巴云客服组织的处罚”；质检P05同。B：P05第1条原文“严重辱骂/威胁骚扰他人（含用户和同事）”确属服务底线（单条扣20分口径已由试卷4第22题同题得分互证）。本次仅选B得0分（多选全对才得分）→标准答案不止B；试卷4第22题同题作答BC得4分→标准答案=BC。"}, {"no": 32, "type": "判断题", "score": 1, "stem": "会员反馈退款页面的地址没有具体位置无法寄出，客服为了更快解决会员的问题，直接把卖家的发货地址复制给会员，客服操作是否正确呢？", "opts": ["正确", "错误"], "std": "B", "bad": false, "note": "卖家发货地址（含个人地址信息）不能直接复制给会员，属信息泄露；应按流程引导（如通过平台/维权页面）。"}, {"no": 33, "type": "判断题", "score": 1, "stem": "拍卖问题，拍下后卖家不卖了，买家若想解冻保证金，可以先付款，再申请退款。保证金在付款时会自动解冻", "opts": ["正确", "错误"], "std": "A", "bad": true, "note": "订正：后续同题（试卷5第10题）作答B判0分，标准答案=A（正确）——拍下后卖家不卖，买家若想解冻保证金，可先付款再申请退款，保证金在付款时自动解冻。课件依据：P46思考题“拍卖保证金不能退吗？”、P45（普通拍卖中拍后24小时内付款；买家个人原因拍下不支付才扣保证金给卖家）、P147（未中拍保证金自动解冻归还买家）。原“B推断”作废。"}, {"no": 34, "type": "判断题", "score": 1, "stem": "会员进线吐槽卖家不守信用，小二为了安抚会员情绪帮助会员一起吐槽卖家", "opts": ["正确", "错误"], "std": "B", "bad": true, "note": "未作答（提前交卷）。不能附和/一起吐槽卖家（评论客户属措辞不当/服务禁忌），应安抚情绪+解释规则流程；答案为B（错误）。"}, {"no": 35, "type": "单选题", "score": 3, "stem": "下列哪些场景，需要升级投诉工单", "opts": ["投诉客服", "投诉平台", "投诉卖家", "投诉规则"], "std": "A", "bad": true, "note": "未作答（提前交卷）。与试卷2第17题同题：试卷2你选B判0分，答案A。投诉指定人员（服务小二/他人）→选SOP【闲鱼咨询】我要升级投诉；投诉卖家走举报汇总；投诉规则按话术安抚无需升级；平台投诉亦不选。"}, {"no": 36, "type": "单选题", "score": 3, "stem": "小K反馈举报对方辱骂处理完毕，对方又出现辱骂，以下正确的是？", "opts": ["告知只能长按辱骂信息举报", "安抚，提供凭证sop闲鱼-举报问题汇总升级告知处理时效及结果查询路径", "已举报过无法再次举报", "右上角...自行举报"], "std": "B", "bad": true, "note": "未作答（提前交卷）。与试卷1第18题同题：试卷1你选B得3分。对方再次辱骂→安抚+提供凭证，按SOP【闲鱼-举报问题汇总】升级，告知处理时效及结果查询路径。"}, {"no": 37, "type": "判断题", "score": 1, "stem": "客服小明接到会员表示要去12315投诉，只要帮助升级投诉就可以了，不需要其他处理", "opts": ["正确", "错误"], "std": "B", "bad": true, "note": "未作答（提前交卷）。会员提及投诉（含要去12315）：须先安抚致歉，按投诉流程提交/升级，告知处理时效、方式、结果查询路径等；并非“只要升级就不需其他处理”。答案为B（错误）。知识库无“12315”逐字原文，按投诉处理通用规则推导。"}, {"no": 38, "type": "单选题", "score": 3, "stem": "下列哪一项不属于课件列出的“临时冻结”时长档位？", "opts": ["1周", "10天", "1个月", "3个月"], "std": "D", "bad": true, "note": "未作答（提前交卷）。课件列出的临时冻结档位为1周、10天、1个月；3个月不在其中，选D。"}, {"no": 39, "type": "多选题", "score": 4, "stem": "卖家进线反馈买家私自使用到付退货，以下说法正确的是", "opts": ["必须要卖家提供物流红章证明才可以反馈", "货物已签收，卖家可提供有效运费支付凭证，安抚卖家操作拒绝退款等待维权处理", "验货无问题，同意退款但不同意承担到付运费，客服核实会员符合赔付条件，订单退款完成帮助申请平台体验赔付", "卖家未在维权页面进行反馈直接拒签"], "std": "BC", "bad": true, "note": "未作答（提前交卷）。P16①：商品退回完好无损→建议会员及时签收保留到付凭证（如到付邮费付款证明、物流红章凭证等），订单操作拒绝退款并上传买家使用到付退货的凭证，请维权小二处理到付邮费问题。A错：红章不是唯一必需（付款证明等亦可）；B对；C合理（核实符合赔付条件可申请邮费赔付，课件有“交易邮费赔付”“赔付工单”，无“体验赔付”逐字原文）；D错：不应直接拒签（P11/P16：不当拒签可能导致钱货两失），应先验货签收留凭证。"}, {"no": 40, "type": "单选题", "score": 3, "stem": "订单已下单，但交易关闭，可能是因为？", "opts": ["商品拍下后48小时未付款，系统自动关闭交易", "拍下订单半小时内，其余买家无法购买。一小时后其他买家正常购买，原订单关闭", "买家操作付款前，针对未付款的交易，卖家主动关闭了交易", "以上全对"], "std": "C", "bad": true, "note": "未作答（提前交卷）。与试卷1第17题（你选D ✗，答案C）、试卷2第4题（选C ✓）同题。A：应为24小时（非48小时）；B：拍下未付款30分钟内别人不能拍、30分钟后可拍，表述错；C：买家付款前，未付款交易卖家可主动关闭（P05第1、3条）；故D不成立。"}];
+const LETTERS = "ABCDE";
+const KEY = "xianyu_exam3_quiz_v1";
+const DEFAULT_WRONG = [10,31,33,34,35,36,37,38,39,40];
+
+let S = load();
+let cur = 0;
+let viewOrder = [];
+
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(raw){ const o = JSON.parse(raw); if(o && o.answers) return Object.assign(
+      {mode:"practice",answers:{},checked:{},wrongSet:DEFAULT_WRONG.slice(),wrongOrder:DEFAULT_WRONG.slice(),examSubmitted:false},o); }
+  }catch(e){}
+  return {mode:"practice",answers:{},checked:{},wrongSet:DEFAULT_WRONG.slice(),wrongOrder:DEFAULT_WRONG.slice(),examSubmitted:false};
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+function buildOrder(){
+  if(S.mode === "wrong"){
+    viewOrder = (S.wrongOrder && S.wrongOrder.length) ? S.wrongOrder.slice() : DEFAULT_WRONG.slice();
+  } else {
+    viewOrder = QUIZ.map(q=>q.no);
+  }
+  cur = Math.max(0, Math.min(cur, viewOrder.length-1));
+}
+function getQ(no){ return QUIZ.find(q=>q.no===no); }
+function ansOf(no){ return S.answers[no] || ""; }
+function correctOf(no){ return getQ(no).std; }
+function judged(no){ return !!S.checked[no] || (S.mode==="exam" && S.examSubmitted); }
+function isRight(no){ return ansOf(no) === correctOf(no); }
+
+function setMode(m){
+  S.mode = m; cur = 0; S.examSubmitted = false;
+  if(m === "wrong") S.wrongOrder = (S.wrongSet.length ? S.wrongSet.slice() : DEFAULT_WRONG.slice());
+  save(); buildOrder(); render();
+}
+function resetAll(){
+  if(!confirm("确定清空所有作答记录并重新开始吗？")) return;
+  S = {mode:S.mode,answers:{},checked:{},wrongSet:DEFAULT_WRONG.slice(),wrongOrder:DEFAULT_WRONG.slice(),examSubmitted:false};
+  cur = 0; save(); buildOrder(); render();
+}
+function resetWrongOnly(){
+  S.answers = {}; S.checked = {}; cur = 0; S.examSubmitted = false;
+  if(S.mode==="wrong") S.wrongOrder = (S.wrongSet.length ? S.wrongSet.slice() : DEFAULT_WRONG.slice());
+  save(); buildOrder(); render();
+}
+
+function pick(no, letter){
+  if(S.mode==="exam" && S.examSubmitted) return;
+  if(judged(no)) return;
+  const q = getQ(no);
+  let a = ansOf(no);
+  if(q.type === "多选题"){
+    a = a.includes(letter) ? a.replace(letter,"") : (a + letter).split("").sort().join("");
+  } else {
+    a = letter;
+  }
+  S.answers[no] = a; save(); render();
+}
+function checkOne(){
+  const no = viewOrder[cur];
+  if(!ansOf(no)) return;
+  S.checked[no] = true;
+  if(!isRight(no)){
+    if(!S.wrongSet.includes(no)) S.wrongSet.push(no);
+  } else {
+    S.wrongSet = S.wrongSet.filter(x=>x!==no);
+  }
+  save(); render();
+}
+function next(){ if(cur < viewOrder.length-1){ cur++; render(); } }
+function prev(){ if(cur > 0){ cur--; render(); } }
+function jump(i){ cur = i; render(); }
+function submitExam(){
+  if(S.mode!=="exam") return;
+  const un = viewOrder.filter(n=>!ansOf(n)).length;
+  if(un>0 && !confirm("还有 "+un+" 题未作答，确定交卷吗？")) return;
+  viewOrder.forEach(n=>{
+    if(ansOf(n)) S.checked[n]=true;
+    if(ansOf(n) && !isRight(n)){ if(!S.wrongSet.includes(n)) S.wrongSet.push(n); }
+    else if(ansOf(n) && isRight(n)){ S.wrongSet=S.wrongSet.filter(x=>x!==n); }
+  });
+  S.examSubmitted = true; save(); render();
+  document.getElementById("q-panel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function fmt(a){ return a ? a.split("").join("、") : "未选"; }
+function fmtFull(a, q){
+  if(!a) return "未选";
+  if(q.type==="判断题") return a==="A" ? "A（正确）" : "B（错误）";
+  return fmt(a);
+}
+
+function renderStats(){
+  document.getElementById("s-progress").textContent = (cur+1)+" / "+viewOrder.length;
+  const ans = viewOrder.filter(n=>ansOf(n)).length;
+  const ok = viewOrder.filter(n=>judged(n)&&isRight(n)).length;
+  const err = viewOrder.filter(n=>judged(n)&&ansOf(n)&&!isRight(n)).length;
+  const score = QUIZ.filter(q=>judged(q.no)&&isRight(q.no)).reduce((s,q)=>s+q.score,0);
+  document.getElementById("s-answered").textContent = ans;
+  document.getElementById("s-ok").textContent = ok;
+  document.getElementById("s-err").textContent = err;
+  document.getElementById("s-score").textContent = score;
+  document.getElementById("bar").style.width = Math.round(ans/viewOrder.length*100)+"%";
+  ["practice","exam","wrong"].forEach(m=>document.getElementById("m-"+m).classList.toggle("active",S.mode===m));
+  document.getElementById("nav-mode-tip").textContent =
+    S.mode==="practice" ? "练习模式：确认本题后即时判分并看解析" :
+    S.mode==="exam" ? (S.examSubmitted ? "已交卷：显示全卷得分与解析" : "模拟考试：交卷前不判分") :
+    "错题重做：仅刷当前错题集（"+viewOrder.length+" 题）";
+}
+
+function renderNav(){
+  const el = document.getElementById("nav");
+  el.innerHTML = viewOrder.map((no,i)=>{
+    let cls = "";
+    if(judged(no) && ansOf(no)) cls = isRight(no) ? "ok" : "err";
+    else if(ansOf(no)) cls = "done";
+    if(i===cur) cls += " cur";
+    return '<button class="'+cls+'" onclick="jump('+i+')">'+no+'</button>';
+  }).join("");
+}
+
+function resultBlock(no){
+  const q = getQ(no), ok = isRight(no), reveal = judged(no) && ansOf(no);
+  if(!reveal) return "";
+  const uncertain = [7,8,15].includes(no);
+  return '<div class="fb '+(ok?"ok":"err")+'">'+
+    '<div>'+(ok?'✓ 回答正确':'✗ 回答错误')+'　｜　你的答案：<b>'+fmtFull(ansOf(no),q)+'</b>　｜　标准答案：<b>'+fmtFull(q.std,q)+'</b></div>'+
+    (q.note ? '<div class="note">解析：'+q.note+'</div>' : '')+
+    (uncertain ? '<div class="hint">⚠ 此题标准答案为课件规则推断，建议与系统「考试详情」核对。</div>' : '')+
+    '</div>';
+}
+
+function examResult(){
+  const total = QUIZ.filter(q=>judged(q.no)&&isRight(q.no)).reduce((s,q)=>s+q.score,0);
+  const wrong = QUIZ.filter(q=>judged(q.no)&&ansOf(q.no)&&!isRight(q.no));
+  const rows = wrong.map(q=>'<tr><td>'+q.no+'</td><td>'+fmt(ansOf(q.no))+'</td><td><b>'+fmt(q.std)+'</b></td><td>'+q.note.slice(0,120)+'</td></tr>').join("");
+  return '<div class="result"><div class="big">'+total+' <span style="font-size:18px">/ 100</span></div>'+
+    '<p>答对 '+(40-wrong.length)+' 题，答错 '+wrong.length+' 题</p>'+
+    '<div style="margin-top:14px"><button class="btn primary" onclick="setMode(\'wrong\')">只重做错题（'+wrong.length+' 题）</button> '+
+    '<button class="btn" onclick="resetWrongOnly()">重新做一遍全卷</button></div>'+
+    (wrong.length?'<div class="wrong-list"><h3>错题速查</h3><table><thead><tr><th>题号</th><th>你的答案</th><th>标准答案</th><th>要点</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'')+
+    '</div>';
+}
+
+function render(){
+  buildOrder(); renderStats(); renderNav();
+  const el = document.getElementById("q-panel");
+  if(S.mode==="exam" && S.examSubmitted){ el.innerHTML = examResult(); return; }
+  const no = viewOrder[cur], q = getQ(no), a = ansOf(no), show = judged(no);
+  const isUncertain = [7,8,15].includes(no);
+  const opts = q.opts.map((t,i)=>{
+    const L = LETTERS[i], sel = a.includes(L);
+    let cls = "opt" + (sel?" sel":"");
+    if(show && a){
+      if(q.std.includes(L)) cls += " right";
+      else if(sel) cls += " wrong";
+    }
+    return '<div class="'+cls+'" onclick="pick('+no+',\''+L+'\')"><span class="letter">'+L+'</span><span class="txt">'+t+'</span></div>';
+  }).join("");
+  const canCheck = S.mode==="practice" && a && !S.checked[no];
+  el.innerHTML =
+    '<div class="qhead"><span class="qno">第 '+no+' 题</span>'+
+    '<span class="tag">'+q.type+'</span><span class="tag score">'+q.score+' 分</span>'+
+    (isUncertain?'<span class="tag warn">标准答案为推断，需复核</span>':'')+
+    '</div>'+
+    '<p class="stem">'+q.stem+'</p>'+
+    '<div class="opts">'+opts+'</div>'+
+    (S.mode==="practice" ? resultBlock(no) : '')+
+    '<div class="actions">'+
+      '<button class="btn" onclick="prev()" '+(cur===0?'disabled':'')+'>← 上一题</button>'+
+      (S.mode==="practice"
+        ? '<button class="btn primary" onclick="checkOne()" '+(canCheck?'':'disabled')+'>'+(show?'已判分':'确认本题')+'</button>'
+        : '<button class="btn primary" onclick="submitExam()">交卷评分</button>')+
+      (cur<viewOrder.length-1 ? '<button class="btn" onclick="next()">下一题 →</button>' : '')+
+      '<span class="spacer"></span>'+
+      '<span class="kbd">'+(q.type==="多选题"?"多选题：可点选多个选项":"单选/判断：点选一个选项")+'</span>'+
+    '</div>'+
+    (S.mode==="wrong" && viewOrder.every(n=>judged(n)) && ansOf(viewOrder[viewOrder.length-1])
+      ? '<div class="fb ok" style="margin-top:12px">本轮错题已全部重做完成，当前剩余错题 '+S.wrongSet.length+' 道。'+
+        '<div style="margin-top:8px"><button class="btn primary" onclick="setMode(\'wrong\')">再刷一轮剩余错题</button> '+
+        '<button class="btn" onclick="setMode(\'practice\')">返回 40 题全卷练习</button></div></div>' : '');
+}
+
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA") return;
+  const no = viewOrder[cur], q = getQ(no);
+  if(/^[1-5]$/.test(e.key)){
+    const i = +e.key - 1;
+    if(q && q.opts[i]) pick(no, LETTERS[i]);
+  } else if(e.key==="ArrowRight"){ next(); }
+  else if(e.key==="ArrowLeft"){ prev(); }
+  else if(e.key==="Enter"){
+    if(S.mode==="practice" && ansOf(no) && !S.checked[no]) checkOne();
+    else next();
+  }
+});
+
+buildOrder(); render();
+</script>
+</body>
+</html>
